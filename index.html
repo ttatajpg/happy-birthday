@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday! 🎉</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <body>
+
+  <!-- MUSIK LATAR -->
+ <audio id="bg-music" src=".mp3/lagu.mp3" loop></audio>
+<div id="slide-indicator" class="slide-indicator">1 / 7</div>
+<button id="music-btn" class="music-toggle" title="Putar/Jeda Musik">🔇 Musik: OFF</button>
+
+  <!-- SLIDE 1: LAYAR PEMBUKA -->
+  <section class="slide active hero" id="slide-1">
+    <div class="slide-content">
+      <h1>CONGRATSSS... THIS YOUR DAYYY 🎂</h1>
+      <p>Selamat bertambah usia untuk jiwa yang semoga selalu dijaga semesta. Semoga hari-harinya dipenuhi tawa, hatinya lapang menerima segala, dan hidupnya perlahan bermuara pada bahagia.</p>
+      <button id="start-btn">klik ini ✨</button>
+    </div>
+  </section>
+
+  <!-- SLIDE MEMORIAL MASA KECIL BERJALAN (5 TAHAP: BAYI - KECIL - SD - SMP - SMA) -->
+  <section class="slide" id="slide-memorial">
+    <div class="slide-content">
+      <div class="memorial-box">
+        <div class="memorial-header">
+          <span class="memorial-tag">kamu hebat bisa sampai sejauh ini!!! 👣💙</span>
+          <div class="step-dots" id="step-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+
+        <div class="memorial-progress">
+          <div id="memorial-bar" class="memorial-bar"></div>
+        </div>
+
+        <div id="story-stage" class="story-stage">
+          <div id="photo-frame" class="photo-frame step-item">
+            <img id="chapter-photo" class="chapter-photo hidden" src="bayi.jpg" alt="Kenangan Masa Kecil" />
+            <div id="photo-placeholder" class="photo-placeholder">
+              <span id="chapter-icon" class="chapter-icon">👶🍼</span>
+              <small id="photo-hint">Slot Foto 1/5 (bayi.jpg)</small>
+            </div>
+          </div>
+
+          <h3 id="chapter-title" class="chapter-title step-item">ini waktu kamu masi bayiii tauuu, inget ga??</h3>
+          <p id="chapter-text" class="chapter-text step-item"></p>
+        </div>
+
+        <div class="memorial-controls">
+          <button id="prev-chapter-btn" type="button" class="memorial-nav-btn secondary" disabled>⬅️ Sebelumnya</button>
+          <button id="next-chapter-btn" type="button" class="memorial-nav-btn">Lanjut Jalan 👣</button>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="prev-btn">⬅️ Kembali</button>
+        <button class="next-btn">Lanjut ke Galeri Kita ➡️</button>
+      </div>
+    </div>
+  </section>
+<!-- SLIDE JAR MENYALA & GULUNGAN SURAT SYAHDU -->
+  <section class="slide night-whisper-slide" id="slide-night-jar">
+    <div class="slide-content">
+      <div class="night-sky-scene">
+        <div class="crescent-moon" aria-hidden="true"></div>
+        <div class="star-field" aria-hidden="true"></div>
+
+        <!-- TAHAP 1: 1 JAR MENYALA DI LANGIT BIRU TUA -->
+        <div id="jar-stage" class="jar-stage">
+          <p class="night-hint">Ketuk cahaya di dalam jar untuk memecahkannya ✨</p>
+          <button id="glow-jar-btn" type="button" class="glow-jar-btn" aria-label="Pecahkan jar bercahaya">
+            <span class="jar-halo"></span>
+            <span class="jar-lid"></span>
+            <span class="jar-body">
+              <span class="jar-core"></span>
+            </span>
+          </button>
+          <span class="jar-caption">Sebuah cahaya yang disimpan sampai di usia 17</span>
+        </div>
+
+        <!-- TAHAP 2: GULUNGAN KERTAS TERBUKA & MENGETIK SENDIRI -->
+        <div id="scroll-stage" class="scroll-stage is-hidden">
+          <div class="scroll-roller top-roller"></div>
+          <div id="scroll-paper" class="scroll-paper">
+            <div id="auto-scroll-text" class="auto-scroll-text"></div>
+            <div id="scroll-actions" class="scroll-actions is-hidden">
+              <button id="replay-scroll-btn" type="button" class="night-btn-ghost">Baca Ulang dari Awal ↻</button>
+            </div>
+          </div>
+          <div class="scroll-roller bottom-roller"></div>
+        </div>
+      </div>
+
+      <div class="nav-buttons night-nav">
+        <button class="prev-btn">⬅️ Kembali</button>
+        <button class="next-btn">Lanjut ke Galeri Kita ➡️</button>
+      </div>
+    </div>
+  </section>
+  <!-- SLIDE 2: GALERI KENANGAN -->
+  <section class="slide" id="slide-2">
+    <div class="slide-content">
+      <h2>Momen Favorit Kita 📸</h2>
+      <div class="photo-grid">
+        <div class="photo-card">
+          <img src="images/favorite1.jpg" alt="Foto 1">
+          <p>cieee pertama kali jadi imam nihhh</p>
+        </div>
+        <div class="photo-card">
+          <img src="images/favorite2.jpg" alt="Foto 2">
+          <p>jajanin akuuu</p>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="prev-btn">⬅️ Kembali</button>
+        <button class="next-btn">Lanjut ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: FOTO WAKTU KECIL -->
+  <section class="slide" id="slide-3">
+    <div class="slide-content">
+      <h2>Throwback Waktu Kecil 🧸</h2>
+      <p class="sub-caption">dari bocah gemes sampai tumbuh jadi orang sekerenn sekarang.</p>
+      <div class="photo-grid">
+        <div class="photo-card throwback-card">
+          <img src="images/kicik.jpg" alt="Foto kecil 1">
+          <p>versi mini yang masih polos...</p>
+        </div>
+        <div class="photo-card throwback-card">
+          <img src="images/besar.jpg" alt="Foto kecil 2">
+          <p>kalo ini versi yang uda tau kerasnya duniaa</p>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="prev-btn">⬅️ Kembali</button>
+        <button class="next-btn">Lanjut ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3A: 3 KARTU FLIP HAL YANG AKU SUKA -->
+  <section class="slide" id="slide-reasons">
+    <div class="slide-content">
+      <h2>3 Hal yang Aku Suka dari Kamu 💙</h2>
+      <p class="sub-caption">coba klik satu per satu kartunya buat lihat isinya!</p>
+
+      <div class="cards-container">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span>#1</span>
+              <p>Klik untuk buka ✨</p>
+            </div>
+            <div class="flip-card-back">
+              <p>ambisi kamu dalam berfikir, usaha, dan solusi untuk dapat semua yang kamu inginkan.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span>#2</span>
+              <p>Klik untuk buka 💙</p>
+            </div>
+            <div class="flip-card-back">
+              <p>cara kamu nge treat aku dan buat aku ngerasa jadi cewe paling beruntung di duniaaa</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span>#3</span>
+              <p>Klik untuk buka 🌟</p>
+            </div>
+            <div class="flip-card-back">
+              <p>kehadiran kamu buat aku ngerasa semuanya bakal lebih mudah</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="prev-btn">⬅️ Kembali</button>
+        <button class="next-btn">Lanjut Tiup Lilin 🎂 ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3B: MAKE A WISH & TIUP LILIN -->
+  <section class="slide" id="slide-wish">
+    <div class="slide-content">
+      <h2>Make a Wish Dulu! 🎂</h2>
+      <p class="sub-caption">Pejamin mata sebentar, buat harapan terbaikmu di usia yang baru, lalu tiup lilinnya...</p>
+
+      <div class="cake-box">
+        <div id="flame" class="flame">🔥</div>
+        <div class="candle"></div>
+        <div class="cake-emoji">🎂</div>
+      </div>
+
+      <button id="blow-btn">Tiup Lilinnya 🌬️</button>
+      <p id="wish-msg" class="wish-text hidden">Yeay! Semoga semua harapan baikmu di tahun ini terkabul satu per satu ✨💙</p>
+
+      <div class="nav-buttons">
+        <button class="prev-btn">⬅️ Kembali</button>
+        <button class="next-btn">Buka Surat 💌 ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: SURAT UCAPAN (AMPLOP + TYPEWRITER) -->
+  <section class="slide" id="slide-4">
+    <div class="slide-content">
+      <h2>Surat Kecil Buat Kamu 💌</h2>
+
+      <!-- TAMPILAN AMPLOP TERTUTUP -->
+      <div id="envelope-wrapper" class="envelope-wrapper">
+        <div id="envelope" class="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-seal">💙</div>
+        </div>
+        <p class="envelope-hint">Klik amplop untuk membuka surat ✨</p>
+      </div>
+
+      <!-- KERTAS SURAT YANG MUNCUL & DIKETIK OTOMATIS -->
+      <div id="letter-box" class="letter-box hidden">
+        <p id="typed-letter" class="typed-text"></p>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="prev-btn">⬅️ Kembali</button>
+        <button class="next-btn">Lanjut ke Kado 🎁 ➡️</button>
+      </div>
+    </div>
+  </section>
+
+<!-- SLIDE 5: KADO INTERAKTIF -->
+  <section class="slide" id="slide-5">
+    <div class="slide-content">
+      <h2>Klaim Kado Ulang Tahunmu 🎁</h2>
+      <p style="margin-bottom: 20px;">Mau klaim kado spesial dari aku nggak?</p>
+
+      <div class="gift-buttons">
+        <button id="gift-btn">Mau Dong! 🎁</button>
+        <button id="runaway-btn">Nggak Mau 😜</button>
+      </div>
+
+      <p id="gift-result" class="hidden">Yeyy akhirnya diklik juga! Selamat, kamu dapet kupon bebas pilih makan enak bareng aku! 🍜✨</p>
+<p id="gift-result" class="hidden">Yeyy akhirnya diklik juga! Selamat, kamu dapet kupon bebas pilih makan enak bareng aku! 🍜✨</p>
+<div class="sweet17-box">
+        <button id="fortune-btn" type="button" class="fortune-btn">Cek Ramalan Sweet 17-mu 🔮✨</button>
+        <p id="fortune-text" class="fortune-text">Klik tombol di atas buat lihat prediksi seru umur 17-mu!</p>
+      </div>
+      <div class="reply-box">
+        <p class="reply-label">Ada pesan balik atau mau request kado apa? Tulis di sini 👇</p>
+        <input type="text" id="reply-input" placeholder="Ketik pesanmu buat aku..." />
+        <div class="reply-actions">
+          <button id="send-reply-btn" class="wa-reply-btn">Kirim ke WhatsApp Aku 💬</button>
+          <button id="copy-reply-btn" type="button" class="copy-reply-btn">Salin Pesan 📋</button>
+        </div>
+        <span id="copy-status" class="copy-status"></span>
+      </div>
+
+     <div class="nav-buttons">
+      <button class="prev-btn">⬅️ Kembali</button>
+      <button class="next-btn" data-next="slide-lantern-finale">Lanjut ke Penutup ➡️</button>
+    </div>
+  </div>
+</section> <!-- <-- ini yang ada di baris paling bawah gambar -->
+
+<!-- SLIDE PENUTUP: GUGUSAN LENTERA & GARIS BINTANG -->
+  <section class="slide lantern-finale-slide" id="slide-lantern-finale">
+    <div class="slide-content lantern-finale-wrap">
+      <div class="lantern-sky-canvas" id="lantern-sky-canvas">
+        <div class="lantern-stars-bg" aria-hidden="true"></div>
+
+        <!-- GARIS BINTANG PENGHUBUNG BERCABANG -->
+        <svg class="constellation-lines" viewBox="0 0 800 380" preserveAspectRatio="none" aria-hidden="true">
+          <!-- Cabang Utama (Langkah menuju 17) -->
+          <path class="star-link" data-step="1" d="M 95 255 L 195 165" />
+          <path class="star-link" data-step="2" d="M 195 165 L 315 215" />
+          <path class="star-link" data-step="3" d="M 315 215 L 415 110" />
+          <path class="star-link" data-step="4" d="M 415 110 L 535 160" />
+          <path class="star-link" data-step="5" d="M 535 160 L 665 95" />
+          <!-- Cabang Harapan & Doa -->
+          <path class="star-link" data-step="3" d="M 315 215 L 255 305" />
+          <path class="star-link" data-step="4" d="M 415 110 L 475 265" />
+          <path class="star-link" data-step="5" d="M 535 160 L 695 250" />
+        </svg>
+
+        <!-- 9 LENTERA BIRU & CAHAYA LEMBUT -->
+        <button type="button" class="sky-lantern" data-step="1" data-wish="Langkah kecil yang dulu sempat ragu, ternyata membawamu sejauh ini." style="left: 11.8%; top: 67%;">
+          <span class="lantern-flame"></span>
+        </button>
+        <button type="button" class="sky-lantern" data-step="2" data-wish="Terima kasih sudah bertahan di hari-hari yang sepi dan melelahkan." style="left: 24.3%; top: 43%;">
+          <span class="lantern-flame"></span>
+        </button>
+        <button type="button" class="sky-lantern" data-step="3" data-wish="Semoga di usia 17 ini, hatimu lebih sering merasa lapang dan tenang." style="left: 39.3%; top: 56%;">
+          <span class="lantern-flame"></span>
+        </button>
+        <button type="button" class="sky-lantern" data-step="3" data-wish="Hal-hal sederhana yang bikin kamu tersenyum semoga selalu dekat." style="left: 31.8%; top: 80%;">
+          <span class="lantern-flame"></span>
+        </button>
+        <button type="button" class="sky-lantern is-major" data-step="4" data-wish="Selamat ulang tahun ke-17 — 24 Desember yang hangat untukmu 💙" style="left: 51.8%; top: 29%;">
+          <span class="lantern-flame"></span>
+        </button>
+        <button type="button" class="sky-lantern" data-step="4" data-wish="Setiap doa baikmu semoga pelan-pelan menemukan jalannya sendiri." style="left: 59.3%; top: 69%;">
+          <span class="lantern-flame"></span>
+        </button>
+        <button type="button" class="sky-lantern" data-step="5" data-wish="Jangan lupa jaga dirimu baik-baik di setiap babak baru nanti." style="left: 66.8%; top: 42%;">
+          <span class="lantern-flame"></span>
+        </button>
+        <button type="button" class="sky-lantern is-major" data-step="5" data-wish="Langit biru malam ini ikut merayakan tumbuhnya dirimu ✨" style="left: 83.1%; top: 25%;">
+          <span class="lantern-flame"></span>
+        </button>
+        <button type="button" class="sky-lantern" data-step="5" data-wish="Apa pun rencanamu setelah 17, semoga selalu dikelilingi kebaikan." style="left: 86.8%; top: 65%;">
+          <span class="lantern-flame"></span>
+        </button>
+      </div>
+
+      <!-- UCAPAN TERBUKA TANPA KARTU -->
+      <div class="lantern-open-message">
+        <span class="lantern-date-tag">24 DESEMBER • SWEET SEVENTEEN</span>
+        <h2 class="lantern-main-title">Selamat Ulang Tahun yang ke-17 💙</h2>
+        <p class="lantern-main-text">
+          Setiap lentera yang terhubung di atas langit ini adalah doa kecil untukmu—semoga langkahmu selalu ringan, langitmu lebih sering cerah, dan bahagia selalu tahu jalan pulang ke arahmu.
+        </p>
+        <p id="lantern-wish-caption" class="lantern-wish-caption">
+          Ketuk lentera mana saja di langit untuk melihat harapan kecilnya ✨
+        </p>
+
+        <div class="lantern-controls">
+          <button id="replay-lanterns-btn" type="button" class="lantern-btn-glow">
+            Putar Ulang Kilau & Lentera ✨
+          </button>
+          <button id="restart-first-slide-btn" type="button" class="lantern-btn-outline">
+            Kembali ke Awal ↺
+          </button>
+        </div>
+      </div>
+
+      <div class="nav-buttons lantern-bottom-nav">
+        <button type="button" class="prev-btn">⬅️ Kembali</button>
+      </div>
+    </div>
+  </section>
+<!-- POP-UP SERTIFIKAT SWEET 17 -->
+  <div id="cert-modal" class="cert-modal hidden">
+    <div class="cert-card">
+      <div class="cert-badge">OFFICIAL SWEET 17 💙</div>
+      <h3>Sertifikat Resmi Level Up! 🎂</h3>
+      <p class="cert-body">
+        Dengan ini menyatakan bahwa pemilik senyum paling manis hari ini telah resmi memasuki usia <strong>17 Tahun</strong> pada <strong>24 Desember</strong>!
+      </p>
+      <div class="cert-perks">
+        ✨ Hak Istimewa: Bebas pilih jajanan enak & ditraktir yang bikin web ini!
+      </div>
+      <button id="close-cert-btn" type="button" class="close-cert-btn">Simpan & Tutup ✨</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
