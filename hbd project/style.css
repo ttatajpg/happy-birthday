@@ -1,0 +1,1425 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f0f7ff;
+  color: #1e3a5f;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* SISTEM SLIDE FULL LAYAR */
+.slide {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  padding: 40px 20px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  animation: slideZoomIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide.active {
+  display: flex;
+}
+
+.slide-content {
+  max-width: 900px;
+  width: 100%;
+}
+
+@keyframes slideZoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(25px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* SLIDE 1: LAYAR PEMBUKA */
+.hero {
+  background: linear-gradient(135deg, #d6ecff 0%, #9ecfff 100%);
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: #1d5fa7;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  max-width: 520px;
+  margin: 0 auto 30px auto;
+  font-size: 1.1rem;
+}
+
+/* TOMBOL UTAMA & NAVIGASI */
+button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 13px 28px;
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.25);
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-3px);
+}
+
+.nav-buttons {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.prev-btn {
+  background-color: #94a3b8;
+  box-shadow: 0 4px 12px rgba(148, 163, 184, 0.25);
+}
+
+.prev-btn:hover {
+  background-color: #64748b;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  color: #1d5fa7;
+  margin-bottom: 30px;
+}
+
+.sub-caption {
+  max-width: 550px;
+  margin: -15px auto 30px auto;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+/* GALERI POLAROID */
+.photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.photo-card {
+  background: white;
+  padding: 15px 15px 25px 15px;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(30, 58, 95, 0.08);
+  width: 260px;
+  transition: transform 0.3s ease;
+}
+
+.photo-card:nth-child(odd) {
+  transform: rotate(-2deg);
+}
+
+.photo-card:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.photo-card:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.photo-card p {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #334155;
+}
+
+.throwback-card {
+  background-color: #f8fbff;
+  border: 1.5px dashed #93c5fd;
+}
+
+.throwback-card img {
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 10px;
+  display: block;
+  filter: sepia(15%) contrast(1.03);
+}
+
+/* KOTAK SURAT */
+.letter-box {
+  background: white;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(30, 58, 95, 0.07);
+  text-align: left;
+  font-size: 1.05rem;
+  border-left: 5px solid #2563eb;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* KADO LUCU & KONFETI */
+.gift-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  min-height: 80px;
+  position: relative;
+}
+
+#runaway-btn {
+  background-color: #94a3b8;
+  transition: transform 0.2s ease;
+}
+
+.hidden {
+  display: none;
+}
+
+#gift-result {
+  margin: 25px auto 0 auto;
+  max-width: 600px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #1d5fa7;
+  background: #dbeafe;
+  padding: 20px;
+  border-radius: 12px;
+  animation: slideZoomIn 0.5s ease;
+}
+
+.floating-emoji {
+  position: fixed;
+  bottom: -20px;
+  font-size: 2rem;
+  pointer-events: none;
+  animation: floatUp 3s ease-out forwards;
+  z-index: 999;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-100vh) scale(1.5) rotate(25deg); opacity: 0; }
+}
+
+/* TOMBOL KONTROL MUSIK POJOK KANAN ATAS */
+.music-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  background-color: rgba(37, 99, 235, 0.85);
+  backdrop-filter: blur(4px);
+}
+/* KUE & LILIN INTERAKTIF */
+.cake-box {
+  position: relative;
+  display: inline-block;
+  margin: 20px auto 25px auto;
+}
+
+.flame {
+  font-size: 2rem;
+  animation: flicker 0.6s infinite alternate;
+  margin-bottom: -8px;
+}
+
+.flame.out {
+  opacity: 0;
+  transform: scale(0.3);
+  transition: all 0.4s ease;
+}
+
+@keyframes flicker {
+  0% { transform: scale(1) rotate(-3deg); }
+  100% { transform: scale(1.15) rotate(3deg); }
+}
+
+.candle {
+  width: 10px;
+  height: 32px;
+  background: repeating-linear-gradient(45deg, #60a5fa, #60a5fa 5px, #ffffff 5px, #ffffff 10px);
+  margin: 0 auto -18px auto;
+  border-radius: 3px;
+}
+
+.cake-emoji {
+  font-size: 5.5rem;
+  line-height: 1;
+}
+
+.wish-text {
+  margin-top: 18px;
+  font-weight: 600;
+  color: #1d5fa7;
+  animation: slideZoomIn 0.5s ease;
+}
+/* KARTU FLIP 3D */
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 10px;
+}
+
+.flip-card {
+  width: 240px;
+  height: 220px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 25px rgba(30, 58, 95, 0.1);
+}
+
+.flip-card-front {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+}
+
+.flip-card-front span {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.flip-card-back {
+  background: white;
+  color: #1e3a5f;
+  border: 2px solid #93c5fd;
+  transform: rotateY(180deg);
+  font-size: 0.95rem;
+}
+/* AMPLOP INTERAKTIF */
+.envelope-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px auto;
+  cursor: pointer;
+}
+
+.envelope {
+  position: relative;
+  width: 280px;
+  height: 180px;
+  background-color: #3b82f6;
+  border-radius: 0 0 14px 14px;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.25);
+  transition: transform 0.3s ease;
+}
+
+.envelope:hover {
+  transform: translateY(-6px) scale(1.03);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-top: 100px solid #1d4ed8;
+  transform-origin: top;
+  transition: transform 0.6s ease;
+  z-index: 3;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-pocket {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 140px solid #60a5fa;
+  border-right: 140px solid #60a5fa;
+  border-bottom: 95px solid #2563eb;
+  border-radius: 0 0 14px 14px;
+  z-index: 2;
+}
+
+.envelope-seal {
+  position: absolute;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42px;
+  height: 42px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.3rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  z-index: 4;
+  transition: opacity 0.3s ease;
+}
+
+.envelope.open .envelope-seal {
+  opacity: 0;
+}
+
+.envelope-hint {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1d5fa7;
+  animation: flicker 1s infinite alternate;
+}
+
+/* EFEK KURSOR MESIN KETIK */
+.typed-text {
+  white-space: pre-line; /* Supaya baris baru (Enter) tetap rapi */
+  min-height: 150px;
+}
+
+.typed-text::after {
+  content: '|';
+  color: #2563eb;
+  font-weight: bold;
+  animation: blinkCursor 0.7s infinite;
+}
+
+@keyframes blinkCursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+/* INDIKATOR POSISI SLIDE DI POJOK KIRI ATAS */
+.slide-indicator {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #1d5fa7;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 7px 15px;
+  border-radius: 50px;
+  box-shadow: 0 4px 12px rgba(30, 58, 95, 0.1);
+}
+
+.restart-btn {
+  background-color: #0ea5e9;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+}
+
+.restart-btn:hover {
+  background-color: #0284c7;
+}
+/* JEJAK PARTIKEL KURSOR */
+.cursor-sparkle {
+  position: fixed;
+  pointer-events: none;
+  font-size: 14px;
+  z-index: 9999;
+  animation: sparkleFade 0.9s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -35px) scale(0.4);
+  }
+}
+/* TOMBOL "MAU DONG!" GERAK MULUS SAAT MENGHINDAR */
+#gift-btn {
+  position: relative;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+
+@keyframes pulseGift {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+/* EFEK SALJU BIRU LEMBUT (TEMA 24 DESEMBER) */
+.snow-flake {
+  position: fixed;
+  top: -12px;
+  color: rgba(147, 197, 253, 0.85);
+  pointer-events: none;
+  z-index: 5;
+  user-select: none;
+  animation: snowFall linear forwards;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(105vh) translateX(28px) rotate(180deg);
+    opacity: 0.15;
+  }
+}
+/* KOTAK BALASAN & TOMBOL SALIN DI SLIDE TERAKHIR */
+.reply-box {
+  margin: 22px auto 10px auto;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reply-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1d5fa7;
+}
+
+#reply-input {
+  padding: 11px 16px;
+  border-radius: 50px;
+  border: 2px solid #93c5fd;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+  text-align: center;
+  color: #1e3a5f;
+}
+
+#reply-input:focus {
+  border-color: #2563eb;
+}
+
+.reply-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.wa-reply-btn {
+  background-color: #16a34a;
+  font-size: 0.9rem;
+  padding: 10px 20px;
+}
+
+.wa-reply-btn:hover {
+  background-color: #15803d;
+}
+
+.copy-reply-btn {
+  background-color: #3b82f6;
+  font-size: 0.9rem;
+  padding: 10px 18px;
+}
+
+.copy-reply-btn:hover {
+  background-color: #2563eb;
+}
+
+.copy-status {
+  font-size: 0.85rem;
+  color: #1d5fa7;
+  min-height: 18px;
+  font-weight: 600;
+}
+/* EFEK KEMBANG API SAAT KLIK LAYAR (SWEET 17) */
+.click-burst {
+  position: fixed;
+  pointer-events: none;
+  font-size: 22px;
+  font-weight: 800;
+  color: #2563eb;
+  text-shadow: 0 2px 8px rgba(59, 130, 246, 0.45);
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  animation: burstOut 1.1s ease-out forwards;
+}
+
+@keyframes burstOut {
+  0% {
+    opacity: 1;
+    margin-left: 0px;
+    margin-top: 0px;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    margin-left: var(--dx);
+    margin-top: var(--dy);
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+}
+/* KOTAK RAMALAN SWEET SEVENTEEN */
+.sweet17-box {
+  margin: 20px auto 10px auto;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 2px dashed #60a5fa;
+  border-radius: 16px;
+  padding: 14px 18px;
+}
+
+.fortune-btn {
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  font-size: 0.92rem;
+  padding: 10px 20px;
+  margin-bottom: 10px;
+}
+
+.fortune-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1e3a5f;
+  min-height: 24px;
+  transition: opacity 0.2s ease;
+}
+/* POP-UP SERTIFIKAT SWEET 17 */
+.cert-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 10000;
+}
+
+.cert-modal.hidden {
+  display: none;
+}
+
+.cert-card {
+  background: linear-gradient(145deg, #ffffff, #eff6ff);
+  border: 3px solid #60a5fa;
+  border-radius: 22px;
+  max-width: 400px;
+  width: 100%;
+  padding: 26px 22px;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(37, 99, 235, 0.25);
+  animation: popCert 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popCert {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cert-badge {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.cert-card h3 {
+  color: #1e3a8a;
+  font-size: 1.35rem;
+  margin-bottom: 10px;
+}
+
+.cert-body {
+  font-size: 0.93rem;
+  color: #334155;
+  margin-bottom: 14px;
+}
+
+.cert-perks {
+  background: #dbeafe;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #1e40af;
+  margin-bottom: 18px;
+}
+
+.close-cert-btn {
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  padding: 10px 24px;
+  font-size: 0.92rem;
+}
+/* MEMORIAL MASA KECIL BERJALAN (5 TAHAP) */
+.memorial-box {
+  margin: 14px auto 16px auto;
+  max-width: 490px;
+  background: linear-gradient(160deg, #ffffff, #eff6ff);
+  border: 2px solid #93c5fd;
+  border-radius: 22px;
+  padding: 20px 18px;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.12);
+  text-align: center;
+}
+
+.memorial-tag {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.step-dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.step-dots .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #bfdbfe;
+  transition: all 0.35s ease;
+}
+
+.step-dots .dot.active {
+  width: 24px;
+  border-radius: 999px;
+  background: #2563eb;
+}
+
+.memorial-progress {
+  width: 100%;
+  height: 6px;
+  background: #dbeafe;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.memorial-bar {
+  width: 20%;
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #2563eb);
+  border-radius: 999px;
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.story-stage {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px dashed #bfdbfe;
+  border-radius: 16px;
+  padding: 16px 14px;
+  min-height: 295px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-frame {
+  width: 205px;
+  background: #ffffff;
+  padding: 9px 9px 13px 9px;
+  border-radius: 14px;
+  border: 2px solid #93c5fd;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.14);
+  margin: 0 auto 12px auto;
+  transform: rotate(-1.5deg);
+}
+
+.chapter-photo {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.photo-placeholder {
+  height: 165px;
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #1d4ed8;
+  padding: 10px;
+}
+
+.photo-placeholder.hidden,
+.chapter-photo.hidden {
+  display: none;
+}
+
+.chapter-icon {
+  font-size: 2.1rem;
+  margin-bottom: 6px;
+}
+
+.photo-placeholder small {
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+
+.chapter-title {
+  font-size: 1.08rem;
+  color: #1e3a8a;
+  margin-bottom: 8px;
+}
+
+.chapter-text {
+  font-size: 0.92rem;
+  color: #1e3a5f;
+  line-height: 1.65;
+  min-height: 72px;
+}
+
+/* ANIMASI MUNCUL PERLAHAN & BERTAHAP */
+.step-item {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.step-item.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.story-stage.leaving .step-item {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.memorial-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.memorial-nav-btn {
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  font-size: 0.88rem;
+  padding: 9px 18px;
+}
+
+.memorial-nav-btn.secondary {
+  background: #94a3b8;
+}
+
+.memorial-nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* SUASANA SYAHDU: LANGIT BIRU TUA, JAR MENYALA & GULUNGAN KERTAS */
+/* SUASANA LANGIT MALAM SYAHDU (BULAN SABIT & GUGUSAN BINTANG) */
+.night-whisper-slide {
+  background: linear-gradient(180deg, #060b19 0%, #0d1b3e 48%, #182b5c 100%) !important;
+  color: #e2e8f0;
+  overflow: hidden;
+}
+
+.night-sky-scene {
+  position: relative;
+  min-height: 580px;
+  border-radius: 26px;
+  padding: 28px 18px;
+  background:
+    radial-gradient(ellipse at 50% 10%, rgba(148, 163, 184, 0.14), transparent 65%),
+    linear-gradient(180deg, rgba(6, 11, 25, 0.72) 0%, rgba(15, 28, 63, 0.55) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* BULAN SABIT DI LANGIT */
+.crescent-moon {
+  position: absolute;
+  top: 24px;
+  right: 30px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  box-shadow: -11px 6px 0 0 #fef3c7, -11px 6px 22px 2px rgba(254, 243, 199, 0.38);
+  transform: rotate(-18deg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* BINTANG-BINTANG LANGIT MALAM */
+.star-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 24% 34%, #e0f2fe, transparent),
+    radial-gradient(2.5px 2.5px at 38% 14%, #fef9c3, transparent),
+    radial-gradient(1.2px 1.2px at 52% 24%, #ffffff, transparent),
+    radial-gradient(2px 2px at 66% 15%, #e0f2fe, transparent),
+    radial-gradient(1.5px 1.5px at 74% 38%, #ffffff, transparent),
+    radial-gradient(1.2px 1.2px at 18% 62%, #fef9c3, transparent),
+    radial-gradient(2px 2px at 32% 76%, #e0f2fe, transparent),
+    radial-gradient(1.5px 1.5px at 58% 68%, #ffffff, transparent),
+    radial-gradient(2.2px 2.2px at 84% 64%, #fef9c3, transparent),
+    radial-gradient(1.2px 1.2px at 88% 84%, #e0f2fe, transparent),
+    radial-gradient(1.5px 1.5px at 44% 86%, #ffffff, transparent);
+  animation: twinkleSky 3.8s ease-in-out infinite alternate;
+}
+
+@keyframes twinkleSky {
+  0% { opacity: 0.55; }
+  100% { opacity: 1; }
+}
+
+.night-hint {
+  position: relative;
+  z-index: 2;
+  font-size: 0.9rem;
+  color: #bae6fd;
+  letter-spacing: 0.3px;
+  margin-bottom: 24px;
+  opacity: 0.92;
+}
+
+/* JAR MENYALA */
+.jar-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.jar-stage.shattering {
+  opacity: 0;
+  transform: scale(1.18);
+  pointer-events: none;
+}
+
+.glow-jar-btn {
+  position: relative;
+  width: 112px;
+  height: 142px;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  cursor: pointer;
+}
+
+.glow-jar-btn:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: none;
+}
+
+.jar-halo {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  top: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.42), rgba(56, 189, 248, 0.12) 55%, transparent 75%);
+  animation: jarBreath 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes jarBreath {
+  0%, 100% { transform: scale(0.94); opacity: 0.7; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+.jar-lid {
+  width: 68px;
+  height: 16px;
+  background: linear-gradient(90deg, #64748b, #cbd5e1, #475569);
+  border-radius: 6px 6px 3px 3px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  z-index: 3;
+  margin-bottom: -2px;
+}
+
+.jar-body {
+  position: relative;
+  width: 94px;
+  height: 112px;
+  border-radius: 22px 22px 28px 28px;
+  background: linear-gradient(145deg, rgba(224, 242, 254, 0.24), rgba(56, 189, 248, 0.08));
+  border: 1.5px solid rgba(186, 230, 253, 0.55);
+  box-shadow:
+    inset 0 0 18px rgba(186, 230, 253, 0.25),
+    0 12px 32px rgba(56, 189, 248, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.jar-core {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #7dd3fc 48%, rgba(37, 99, 235, 0.15) 100%);
+  box-shadow: 0 0 26px #7dd3fc, 0 0 48px #38bdf8;
+  animation: coreFlicker 2.2s ease-in-out infinite;
+}
+
+@keyframes coreFlicker {
+  0%, 100% { transform: scale(0.92); opacity: 0.85; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+.jar-caption {
+  margin-top: 18px;
+  font-size: 0.82rem;
+  color: #93c5fd;
+  font-style: italic;
+}
+
+/* GULUNGAN KERTAS YANG TERBUKA */
+.scroll-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.scroll-roller {
+  width: 104%;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #93c5fd, #eff6ff, #60a5fa, #eff6ff, #93c5fd);
+  box-shadow: 0 4px 14px rgba(2, 6, 23, 0.45);
+  z-index: 3;
+}
+
+.scroll-paper {
+  width: 96%;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f8fbff 0%, #eef6ff 100%);
+  color: #0f294a;
+  border-left: 1.5px solid #bfdbfe;
+  border-right: 1.5px solid #bfdbfe;
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.55);
+  transition: max-height 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease, padding 0.8s ease;
+  padding: 0 20px;
+}
+
+.scroll-paper.unrolled {
+  max-height: 620px;
+  max-height: 85dvh;
+  overflow-y: auto;
+  opacity: 1;
+  padding: 22px 20px;
+}
+
+.auto-scroll-text {
+  font-size: 0.93rem;
+  line-height: 1.75;
+  color: #16325b;
+  text-align: left;
+  white-space: pre-line;
+  min-height: 120px;
+}
+
+.scroll-actions {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.night-btn-ghost {
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+  border: 1px solid #93c5fd;
+  font-size: 0.82rem;
+  padding: 7px 14px;
+  box-shadow: none;
+}
+
+.night-btn-ghost:hover {
+  background: rgba(37, 99, 235, 0.2);
+  transform: none;
+  box-shadow: none;
+}
+
+.shatter-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9900;
+  font-size: 1.1rem;
+  animation: shatterFly 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes shatterFly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.85) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 0px), var(--ty, -60px)) scale(1.35) rotate(140deg);
+  }
+}
+
+.night-nav .prev-btn,
+.night-nav .next-btn {
+  margin-top: 14px;
+}
+/* PAKSA TATA LETAK RAPI DI SLIDE JAR LANGIT MALAM */
+#slide-night-jar .slide-content {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: 760px !important;
+  margin: 0 auto !important;
+}
+
+#slide-night-jar .night-sky-scene {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 640px !important;
+  min-height: 440px !important;
+  margin: 0 auto !important;
+  padding: 28px 20px !important;
+  border-radius: 26px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+#slide-night-jar .jar-stage,
+#slide-night-jar .scroll-stage {
+  position: relative !important;
+  z-index: 3 !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#slide-night-jar .jar-stage.is-hidden,
+#slide-night-jar .scroll-stage.is-hidden {
+  display: none !important;
+}
+
+#slide-night-jar .nav-buttons {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  margin: 18px auto 0 auto !important;
+}
+/* SLIDE PENUTUP: GUGUSAN LENTERA & GARIS BINTANG (TANPA KARTU) */
+.lantern-finale-slide {
+  background: radial-gradient(circle at 50% 18%, #16326e 0%, #0b193d 52%, #050c1f 100%) !important;
+  color: #f0f9ff !important;
+  overflow: hidden;
+}
+
+#slide-lantern-finale .lantern-finale-wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: 820px !important;
+  margin: 0 auto !important;
+  padding: 12px 16px 20px 16px !important;
+  text-align: center;
+}
+
+.lantern-sky-canvas {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  margin-bottom: 8px;
+}
+
+.lantern-stars-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 22%, #ffffff, transparent),
+    radial-gradient(2px 2px at 18% 78%, #bae6fd, transparent),
+    radial-gradient(1.5px 1.5px at 36% 18%, #fef9c3, transparent),
+    radial-gradient(2px 2px at 48% 52%, #e0f2fe, transparent),
+    radial-gradient(1.5px 1.5px at 64% 16%, #ffffff, transparent),
+    radial-gradient(2px 2px at 76% 48%, #bae6fd, transparent),
+    radial-gradient(1.5px 1.5px at 92% 32%, #fef9c3, transparent);
+  opacity: 0.75;
+}
+
+.constellation-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.star-link {
+  fill: none;
+  stroke: rgba(125, 211, 252, 0.78);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.85));
+  transition: stroke-dashoffset 1.1s ease, opacity 0.5s ease;
+  opacity: 0;
+}
+
+.star-link.is-lit {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+.sky-lantern {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(0.78);
+  width: 22px;
+  height: 28px;
+  border: none;
+  border-radius: 9px 9px 7px 7px;
+  background: rgba(148, 163, 184, 0.25);
+  box-shadow: 0 0 0 rgba(56, 189, 248, 0);
+  cursor: pointer;
+  opacity: 0.35;
+  transition: transform 0.6s ease, opacity 0.6s ease, background 0.6s ease, box-shadow 0.6s ease;
+  padding: 0;
+  z-index: 2;
+}
+
+.sky-lantern.is-major {
+  width: 26px;
+  height: 33px;
+}
+
+.lantern-flame {
+  position: absolute;
+  inset: 4px;
+  border-radius: 6px;
+  background: radial-gradient(circle, #ffffff 10%, #7dd3fc 55%, #2563eb 100%);
+  opacity: 0.4;
+}
+
+.sky-lantern.is-lit {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  background: linear-gradient(180deg, #e0f2fe 0%, #38bdf8 58%, #1d4ed8 100%);
+  box-shadow:
+    0 0 16px rgba(125, 211, 252, 0.9),
+    0 0 34px rgba(37, 99, 235, 0.65);
+  animation: lanternFloat 3.4s ease-in-out infinite alternate;
+}
+
+.sky-lantern.is-lit .lantern-flame {
+  opacity: 1;
+}
+
+.sky-lantern.is-selected {
+  transform: translate(-50%, -50%) scale(1.25);
+  box-shadow:
+    0 0 22px #fef9c3,
+    0 0 42px rgba(56, 189, 248, 0.95);
+}
+
+@keyframes lanternFloat {
+  0% { transform: translate(-50%, -50%) translateY(0px); }
+  100% { transform: translate(-50%, -50%) translateY(-7px); }
+}
+
+.lantern-open-message {
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 0 10px;
+}
+
+.lantern-date-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #7dd3fc;
+  margin-bottom: 8px;
+}
+
+.lantern-main-title {
+  font-size: 1.65rem;
+  color: #ffffff;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 18px rgba(56, 189, 248, 0.4);
+}
+
+.lantern-main-text {
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: #dbeafe;
+  margin-bottom: 12px;
+}
+
+.lantern-wish-caption {
+  min-height: 24px;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: #bae6fd;
+  margin-bottom: 18px;
+}
+
+.lantern-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.lantern-btn-glow {
+  background: linear-gradient(135deg, #2563eb, #38bdf8) !important;
+  color: #ffffff !important;
+  border: none;
+  border-radius: 999px;
+  padding: 11px 20px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(56, 189, 248, 0.35);
+}
+
+.lantern-btn-outline {
+  background: rgba(186, 230, 253, 0.1) !important;
+  color: #e0f2fe !important;
+  border: 1px solid rgba(125, 211, 252, 0.45) !important;
+  border-radius: 999px;
+  padding: 11px 20px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lantern-bottom-nav {
+  display: flex !important;
+  justify-content: center !important;
+  margin-top: 16px !important;
+}
+
+.blue-sky-spark {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9960;
+  font-size: 1.15rem;
+  animation: blueSparkRise 2.8s ease-out forwards;
+}
+
+@keyframes blueSparkRise {
+  0% { opacity: 0; transform: translateY(0) scale(0.7); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-75vh) scale(1.25); }
+}
